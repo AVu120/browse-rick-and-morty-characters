@@ -59,7 +59,11 @@ export default function Home() {
       {hasLoaded ? (
         <main className="flex flex-col gap-4">
           <Heading as="h1">Enter your username and job title</Heading>
-          <form className="flex flex-col gap-4" onSubmit={onSave}>
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={onSave}
+            aria-label="User details form"
+          >
             <Field.Root invalid={!username}>
               <Field.Label>Username</Field.Label>
               <Input
@@ -84,6 +88,7 @@ export default function Home() {
                 variant="solid"
                 type="submit"
                 disabled={isDisabled}
+                aria-label="Save user details"
               >
                 Save
               </Button>

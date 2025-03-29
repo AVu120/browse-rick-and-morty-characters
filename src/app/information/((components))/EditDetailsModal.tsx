@@ -96,7 +96,11 @@ export default function EditDetailsModal({
               </Dialog.Body>
               <Dialog.Footer>
                 <Dialog.ActionTrigger asChild>
-                  <Button variant="outline" onClick={onClose}>
+                  <Button
+                    variant="outline"
+                    onClick={onClose}
+                    aria-label="Cancel editing details"
+                  >
                     Cancel
                   </Button>
                 </Dialog.ActionTrigger>
@@ -105,12 +109,17 @@ export default function EditDetailsModal({
                   colorPalette="teal"
                   variant="solid"
                   type="submit"
+                  aria-label="Save updated details"
                 >
                   Save
                 </Button>
               </Dialog.Footer>
               <Dialog.CloseTrigger asChild>
-                <CloseButton size="sm" onClick={onClose} />
+                <CloseButton
+                  size="sm"
+                  onClick={onClose}
+                  aria-label="Close edit details modal"
+                />
               </Dialog.CloseTrigger>
             </form>
           </Dialog.Content>

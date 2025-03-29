@@ -22,24 +22,28 @@ export const PaginationButtons = ({
       pageSize={pageSize}
       defaultPage={defaultPageNumber}
       onPageChange={(e) => onChangePageNumber(e.page)}
+      aria-label="Character list pagination"
     >
-      <ButtonGroup variant="ghost" size="sm">
+      <ButtonGroup variant="ghost" size="sm" aria-label="Pagination navigation">
         <Pagination.PrevTrigger asChild>
-          <IconButton>
+          <IconButton aria-label="Go to previous page">
             <LuChevronLeft />
           </IconButton>
         </Pagination.PrevTrigger>
 
         <Pagination.Items
           render={(page) => (
-            <IconButton variant={{ base: "ghost", _selected: "outline" }}>
+            <IconButton
+              variant={{ base: "ghost", _selected: "outline" }}
+              aria-label={`Go to page ${page.value}`}
+            >
               {page.value}
             </IconButton>
           )}
         />
 
         <Pagination.NextTrigger asChild>
-          <IconButton>
+          <IconButton aria-label="Go to next page">
             <LuChevronRight />
           </IconButton>
         </Pagination.NextTrigger>

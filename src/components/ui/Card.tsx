@@ -41,7 +41,9 @@ export const CardHorizontal = ({
         borderWidth="1px"
         borderRadius="lg"
         cursor="pointer"
-        tabIndex={0} // Makes the card tabbable
+        tabIndex={0}
+        role="button"
+        aria-label={`View details for ${name}`}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -53,7 +55,8 @@ export const CardHorizontal = ({
           objectFit="cover"
           maxW={{ base: "100%", md: "200px" }} // Full width on mobile, fixed width on desktop
           src={imageUrl}
-          alt={name}
+          alt={`${name} character`}
+          loading="lazy"
         />
         <Box p={4}>
           <Card.Body>
@@ -67,7 +70,7 @@ export const CardHorizontal = ({
     <Portal>
       <Dialog.Backdrop
         style={{
-          backgroundColor: "rgba(0, 0, 0, 0.8)", // Further increased opacity for darker background
+          backgroundColor: "rgba(0, 0, 0, 0.8)",
         }}
       />
       <Dialog.Positioner>
@@ -77,7 +80,7 @@ export const CardHorizontal = ({
               {name}
             </Dialog.Title>
             <Dialog.CloseTrigger asChild>
-              <CloseButton size="sm" />
+              <CloseButton size="sm" aria-label="Close character details" />
             </Dialog.CloseTrigger>
           </Dialog.Header>
           <Dialog.Body>
@@ -91,7 +94,8 @@ export const CardHorizontal = ({
                 objectFit="cover"
                 maxW={{ base: "100%", lg: "400px" }} // Full width on mobile, fixed width on desktop
                 src={imageUrl}
-                alt={name}
+                alt={`${name} character`}
+                loading="lazy"
               />
 
               {/* Details */}
