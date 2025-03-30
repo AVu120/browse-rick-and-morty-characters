@@ -49,7 +49,7 @@ export default function Home() {
     localStorage.setItem("username", username);
     localStorage.setItem("jobTitle", jobTitle);
     alert(
-      `Welcome ${username} with job title: ${jobTitle}. You are now navigating to the information page.`
+      `Welcome ${username} (${jobTitle}). You are now navigating to the information page.`
     );
     router.push("/information");
   };
