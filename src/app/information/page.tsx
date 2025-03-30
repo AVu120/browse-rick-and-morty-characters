@@ -175,14 +175,16 @@ function InformationContent() {
             )
           )}
         </Box>
-        <Box marginBottom={4}>
-          <PaginationButtons
-            count={pagination.count}
-            pageSize={20}
-            page={pageNumber}
-            onChangePageNumber={updatePageNumber}
-          />
-        </Box>
+        {!isFetching && (
+          <Box marginBottom={4}>
+            <PaginationButtons
+              count={pagination.count}
+              pageSize={20}
+              page={pageNumber}
+              onChangePageNumber={updatePageNumber}
+            />
+          </Box>
+        )}
       </Box>
     </Box>
   );
