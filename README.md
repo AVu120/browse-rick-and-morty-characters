@@ -10,7 +10,7 @@
 - Clicking on any list item/card opens a modal that displays more information about that character.
 - Accessible, entire website can be used with just keyboard e.g. by navigating using tab, enter and esc keys.
 - Compliant with device's setting of light or dark mode.
-- Performant as possible by moving state as far down the component tree as possible.
+- Made as performant as possible by moving state as far down the component tree as possible.
 - Built to be responsive across mobile and desktop.
 
 - [Chakra-UI v3](https://chakra-ui.com/) used for UI component library.
@@ -18,7 +18,7 @@
 
 ## Getting Started
 
-First, install dependecies:
+First, install dependencies:
 
 ```bash
 npm i
