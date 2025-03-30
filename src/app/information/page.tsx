@@ -61,6 +61,9 @@ function InformationContent() {
   const { username, jobTitle, hasLoaded, updateDetails } = useDetails();
   const [characters, setCharacters] = useState<Character[]>([]);
   const [isFetching, setIsFetching] = useState(false);
+  /** Used to only show the pagination buttons after the first fetch. This is to prevent a weird flicker of incomplete/invalid pagination button state
+      and less flickering in general before the first fetch of paginated data has been completed. */
+  const [hasFetched, setHasFetched] = useState(false);
 
   const [pagination, setPagination] = useState({
     count: 0,
@@ -99,7 +102,12 @@ function InformationContent() {
         setCharacters(charactersResponse);
       })
       .catch((error) => console.error(error))
-      .finally(() => setIsFetching(false));
+      .finally(() => {
+        setIsFetching(false);
+        if (!hasFetched) {
+          setHasFetched(true);
+        }
+      });
   };
 
   useEffect(() => {
@@ -148,12 +156,14 @@ function InformationContent() {
         </EditDetailsModal>
       </Flex>
       <Box className="flex flex-col gap-4 items-center justify-start flex-grow">
-        <PaginationButtons
-          count={pagination.count}
-          pageSize={20}
-          page={pageNumber}
-          onChangePageNumber={updatePageNumber}
-        />
+        {hasFetched && (
+          <PaginationButtons
+            count={pagination.count}
+            pageSize={20}
+            page={pageNumber}
+            onChangePageNumber={updatePageNumber}
+          />
+        )}
 
         {/* Main Content */}
         <Box className="flex flex-col gap-4" marginBottom={4}>
@@ -175,7 +185,7 @@ function InformationContent() {
             )
           )}
         </Box>
-        {!isFetching && (
+        {hasFetched && !isFetching && (
           <Box marginBottom={4}>
             <PaginationButtons
               count={pagination.count}
