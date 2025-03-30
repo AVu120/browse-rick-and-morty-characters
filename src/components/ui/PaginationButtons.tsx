@@ -6,21 +6,21 @@ import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 interface Props {
   count: number;
   pageSize: number;
-  defaultPageNumber: number;
-  onChangePageNumber: (pageNumber: number) => void;
+  page: number;
+  onChangePageNumber: (page: number) => void;
 }
 
 export const PaginationButtons = ({
   count,
   pageSize,
-  defaultPageNumber,
+  page,
   onChangePageNumber,
 }: Props) => {
   return (
     <Pagination.Root
       count={count}
       pageSize={pageSize}
-      defaultPage={defaultPageNumber}
+      page={page}
       onPageChange={(e) => onChangePageNumber(e.page)}
       aria-label="Character list pagination"
     >

@@ -151,7 +151,7 @@ function InformationContent() {
         <PaginationButtons
           count={pagination.count}
           pageSize={20}
-          defaultPageNumber={pageNumber}
+          page={pageNumber}
           onChangePageNumber={updatePageNumber}
         />
 
