@@ -48,7 +48,9 @@ export default function Home() {
 
     localStorage.setItem("username", username);
     localStorage.setItem("jobTitle", jobTitle);
-    alert("Details saved successfully. Now navigating to information page.");
+    alert(
+      `Welcome ${username} with job title: ${jobTitle}. You are now navigating to the information page.`
+    );
     router.push("/information");
   };
 
