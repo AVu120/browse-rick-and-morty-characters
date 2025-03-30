@@ -1,5 +1,6 @@
 ## Notes About Project
 
+- Hosted on Vercel at https://browse-rick-and-morty-characters.vercel.app/
 - Access to any other part of website is blocked until username and job title is entered on home page.
 - Used as few dependencies as possible. Local storage used for on-disc state/data persistence of username and job title.
 - After entering this data, user navigates to information page where apollo client is used to query images and data from public Rick and Morty graphql API (https://rickandmortyapi.com/graphql & https://rickandmortyapi.com/documentation/#graphql) then render them as a paginated list.
